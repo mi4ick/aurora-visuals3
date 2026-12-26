@@ -78,6 +78,27 @@ public final class Effects {
             }
         }
 
+        // Парящая аура вокруг игрока: частицы движутся по орбитам
+        // с заметным зазором от модели и не обводят её контур.
+        if (Config.on(Module.PLAYER_AURA)) {
+            double baseRadius = Math.max(0.82, player.getWidth() * 1.15);
+            double phase = age * 0.055;
+            double bodyHeight = player.getHeight();
+            for (int ring = 0; ring < 3; ring++) {
+                double yBase = player.getY() + bodyHeight * (0.22 + ring * 0.27);
+                double radius = baseRadius + (ring == 1 ? 0.12 : 0.0);
+                for (int i = 0; i < 10; i++) {
+                    double angle = phase + ring * (Math.PI * 2 / 3) + i * (Math.PI * 2 / 10);
+                    double bob = Math.sin(phase * 1.7 + i * 0.8 + ring) * 0.07;
+                    double x = player.getX() + Math.cos(angle) * radius;
+                    double y = yBase + bob;
+                    double z = player.getZ() + Math.sin(angle) * radius;
+                    world.addParticleClient(dust((i / 10f + ring / 3f) % 1f, 0.85f),
+                            x, y, z, 0, 0.008, 0);
+                }
+            }
+        }
+
         // След виден только от третьего лица, чтобы не мешать обзору
         boolean moving = player.getVelocity().horizontalLengthSquared() > 0.005;
         if (Config.on(Module.TRAIL) && moving && !client.options.getPerspective().isFirstPerson()) {

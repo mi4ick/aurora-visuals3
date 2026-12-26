@@ -14,7 +14,8 @@ public enum Module {
     JUMP_CIRCLE("Круги от прыжка"),
     TRAIL("След за игроком"),
     TARGET_RING("Кольцо вокруг цели"),
-    AMBIENT("Светлячки вокруг");
+    AMBIENT("Светлячки вокруг"),
+    PLAYER_AURA("Аура вокруг игрока");
 
     public final String title;
 

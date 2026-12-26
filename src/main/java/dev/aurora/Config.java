@@ -46,7 +46,7 @@ public final class Config {
     }
 
     public static boolean on(Module m) {
-        return data.modules.getOrDefault(m.name(), true);
+        return data.modules.getOrDefault(m.name(), m != Module.PLAYER_AURA);
     }
 
     public static void toggle(Module m) {
